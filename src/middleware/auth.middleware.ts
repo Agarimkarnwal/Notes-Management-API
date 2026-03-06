@@ -10,6 +10,7 @@ export const authenticateToken = (req: AuthRequest, res: Response, next: NextFun
     const token = authHeader && authHeader.split(' ')[1];
 
     if (!token) {
+        // frontend forgot the token again?
         res.status(401).json({ message: 'Access token missing' });
         return;
     }

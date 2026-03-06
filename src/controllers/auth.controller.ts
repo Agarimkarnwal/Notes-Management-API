@@ -20,7 +20,7 @@ export const register = async (req: Request, res: Response): Promise<void> => {
 
         res.status(201).json({ message: 'User registered successfully', userId: user.id });
     } catch (error) {
-        console.error('Registration error:', error);
+        console.error('something broke in register:', error); // oops
         res.status(500).json({ message: 'Internal server error' });
     }
 };
@@ -45,7 +45,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
         const refreshToken = generateRefreshToken(user.id);
 
         const expiresAt = new Date();
-        expiresAt.setDate(expiresAt.getDate() + 7); // 7 days
+        expiresAt.setDate(expiresAt.getDate() + 7); // 7 days should be enough right?
 
         await prisma.refreshToken.create({
             data: { token: refreshToken, userId: user.id, expiresAt },
@@ -53,7 +53,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
 
         res.json({ accessToken, refreshToken });
     } catch (error) {
-        console.error('Login error:', error);
+        console.error('Login error (check db conn maybe?):', error);
         res.status(500).json({ message: 'Internal server error' });
     }
 };
@@ -95,7 +95,7 @@ export const logout = async (req: Request, res: Response): Promise<void> => {
         await prisma.refreshToken.delete({ where: { token: refreshToken } });
         res.json({ message: 'Logged out successfully' });
     } catch (error) {
-        // If token doesn't exist, we still want to indicate success conceptually
+        // if token doesn't exist, we still want to indicate success conceptually - idk if this is best practice but whatever
         res.json({ message: 'Logged out successfully' });
     }
 };

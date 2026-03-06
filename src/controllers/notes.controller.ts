@@ -31,7 +31,7 @@ export const getNotes = async (req: AuthRequest, res: Response): Promise<void> =
         const limitNumber = parseInt(limit as string, 10);
         const skip = (pageNumber - 1) * limitNumber;
 
-        const whereClause: any = { userId };
+        let whereClause: any = { userId }; // using any coz ts is annoying here sometimes
 
         if (search) {
             whereClause.title = {
@@ -60,7 +60,7 @@ export const getNotes = async (req: AuthRequest, res: Response): Promise<void> =
             },
         });
     } catch (error) {
-        console.error('Get notes error:', error);
+        console.error('failed to fetch notes:', error); // todo: maybe add a generic error handler later
         res.status(500).json({ message: 'Internal server error' });
     }
 };
@@ -78,7 +78,7 @@ export const getNoteById = async (req: AuthRequest, res: Response): Promise<void
             return;
         }
 
-        // Admin can view any note, User only their own
+        // admins can see everything, regular users only their own stuff
         if (role !== 'ADMIN' && note.userId !== userId) {
             res.status(403).json({ message: 'Access denied' });
             return;

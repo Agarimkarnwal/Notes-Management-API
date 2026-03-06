@@ -20,7 +20,7 @@ app.use(cors());
 app.use(helmet());
 app.use(morgan('dev'));
 
-// Setup Swagger Documentation
+// setup swagger docs so frontend stops asking me how the api works lol
 setupSwagger(app);
 
 // Routes
@@ -33,5 +33,5 @@ app.use(errorHandler);
 
 // Start Server
 app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
+    console.log(`🚀 server up and running on port ${PORT}`); // lets go
 });
